@@ -1,0 +1,28 @@
+﻿using Palm.Dashlin.Models.TokenAuth;
+using Palm.Dashlin.Web.Controllers;
+using Shouldly;
+using System.Threading.Tasks;
+using Xunit;
+
+namespace Palm.Dashlin.Web.Tests.Controllers;
+
+public class HomeController_Tests : DashlinWebTestBase
+{
+    [Fact]
+    public async Task Index_Test()
+    {
+        await AuthenticateAsync(null, new AuthenticateModel
+        {
+            UserNameOrEmailAddress = "admin",
+            Password = "123qwe"
+        });
+
+        //Act
+        var response = await GetResponseAsStringAsync(
+            GetUrl<HomeController>(nameof(HomeController.Index))
+        );
+
+        //Assert
+        response.ShouldNotBeNullOrEmpty();
+    }
+}
